@@ -24,3 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "prootkit"
 include(":app")
+include(":prootkit")
