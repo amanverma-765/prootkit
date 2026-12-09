@@ -52,6 +52,7 @@ android {
 
 dependencies {
     implementation(project(":prootkit"))
+    implementation(project(":prootkit-terminal"))
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
