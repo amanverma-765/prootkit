@@ -91,6 +91,8 @@ class ProotTerminalSession internal constructor(
     private val reaped = AtomicBoolean(false)
     @Volatile private var exitCode: Int = -1
 
+    fun isAlive(): Boolean = !reaped.get()
+
     fun resize(rows: Int, cols: Int) {
         val fd = ptmFd.fd
         if (fd >= 0) {

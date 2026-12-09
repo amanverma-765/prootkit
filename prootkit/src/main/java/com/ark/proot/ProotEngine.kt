@@ -19,6 +19,7 @@ class ProotEngine(
 
     val hostAbi: String get() = provisioner.hostAbi
     val rootfsDir: File get() = provisioner.rootfsDir
+    val sessions: ProotSessionManager by lazy { ProotSessionManager(this, appContext) }
 
     fun isReady(): Boolean = provisioner.isReady()
 
@@ -95,6 +96,7 @@ class ProotEngine(
     }
 
     fun shutdownAll() {
+        sessions.closeAll()
         activeShells.toList().forEach { runCatching { it.close() } }
         activeTerminals.toList().forEach { runCatching { it.close() } }
         ProotOrphanSweeper.sweep()
